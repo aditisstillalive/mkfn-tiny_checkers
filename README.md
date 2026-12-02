@@ -12,12 +12,17 @@ tiny-checkers-01-run-20261201.
 a two-line unpacker); its readable source travels with the transcripts.
 
 - Board: 36-bit padded bitboards, so every diagonal is a shift by 4 or 5;
-  captures and quiet moves are found with whole-board shifts.
-- Search: iterative-deepening PVS with a transposition table, killer and
-  history ordering, late-move reductions, forced captures searched past
-  the horizon, and the 40-ply no-capture and 400-ply rules inside the
-  tree. Mate scores prefer the shortest win.
-- Budget: a fixed node count for the whole trial shared out over the
-  games and moves left, never a clock, so a replay plays the same moves.
+  captures and quiet moves come from whole-board shifts.
+- Search: iterative-deepening PVS, transposition table probed before move
+  generation, killer and history ordering, late-move reductions, forced
+  captures searched past the horizon, the 40-ply no-capture and 400-ply
+  rules inside the tree; mate scores prefer the shortest win.
+- Eval: tapered piece-square tables for men and kings (opening and
+  endgame), tempo and a trade-down term, fitted by logistic (Texel)
+  regression on self-play outcomes; the score fades toward the 40-ply
+  draw as quiet plies pile up.
+- Time: a fixed node count for the trial, shared over games and moves
+  with a floor for endgame moves, and a fixed-size ponder while the house
+  thinks. No clock is read, so a replay plays the same moves.
 
 MIT licensed, see LICENSE.
